@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
@@ -13,7 +14,7 @@ using System.Web.UI.WebControls;
 
 public partial class Perfil : System.Web.UI.Page
 {
-    string connStr = @"Server=.\SQLEXPRESS;Database=ExercicioSendys;User Id=sa;Password=.,Exercicio123;";
+    string connStr = ConfigurationManager.ConnectionStrings["ExercicioSendysDB"].ConnectionString;
 
     protected void Page_Load(object sender, EventArgs e)
     {

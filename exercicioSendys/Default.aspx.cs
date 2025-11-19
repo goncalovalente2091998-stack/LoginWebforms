@@ -1,7 +1,8 @@
-﻿using System;
+﻿using BCrypt.Net; 
+using System;
+using System.Configuration;
 using System.Data.SqlClient;
 using System.Web.UI.WebControls;
-using BCrypt.Net; 
 
 public partial class _Default : System.Web.UI.Page
 {
@@ -21,8 +22,8 @@ public partial class _Default : System.Web.UI.Page
             lblMsg.Text = "&nbsp Username e password são obrigatórios! &nbsp";
             return;
         }
-      
-        string connStr = @"Server=.\SQLEXPRESS;Database=ExercicioSendys;User Id=sa;Password=.,Exercicio123;";
+
+        string connStr = ConfigurationManager.ConnectionStrings["ExercicioSendysDB"].ConnectionString;
         string storedHash = null;
         int userId = -1;
         string nomeCompleto = null;
