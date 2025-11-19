@@ -1,14 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.RegularExpressions;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
+using BCrypt.Net; 
 
 public partial class RegistarUtilizador : System.Web.UI.Page
 {
@@ -82,7 +77,7 @@ public partial class RegistarUtilizador : System.Web.UI.Page
             catch (Exception ex)
             {
                 lblMsg.CssClass = "text-white bg-danger rounded fw-bold";
-                lblMsg.Text = "&nbsp Erro: " + ex.Message +"&nbsp";
+                lblMsg.Text = "&nbsp Erro: " + ex.Message + "&nbsp";
             }
         }
     }
@@ -93,12 +88,7 @@ public partial class RegistarUtilizador : System.Web.UI.Page
     }
     private string HashPassword(string password)
     {
-        using (SHA256 sha = SHA256.Create())
-        {
-            byte[] bytes = Encoding.UTF8.GetBytes(password);
-            byte[] hash = sha.ComputeHash(bytes);
-            return Convert.ToBase64String(hash);
-        }
+        return BCrypt.Net.BCrypt.HashPassword(password);
     }
     protected void btnVoltarLogin_Click(object sender, EventArgs e)
     {
